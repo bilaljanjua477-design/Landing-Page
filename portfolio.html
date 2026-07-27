@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilal Khizar — Simple Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14171f;
+      --paper: #f7f5ef;
+      --teal: #1f4b4a;
+      --teal-deep: #123332;
+      --amber: #e8a33d;
+      --slate: #5b6472;
+      --border: #dcd7cb;
+      --white: #fffdf8;
+
+      --font-display: "Fraunces", serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+      --max-w: 920px;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration-color: color-mix(in srgb, var(--teal) 40%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: var(--teal-deep); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    section, header, footer {
+      padding: var(--gap) 1.5rem;
+    }
+
+    .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding-top: clamp(2rem, 5vw, 3.5rem);
+      padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    header .inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    header > .inner > p {
+      margin: 0;
+      max-width: 40ch;
+      color: #c9cdd6;
+      font-size: 1rem;
+    }
+
+    header nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    header nav a {
+      color: var(--paper);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    header nav a:hover,
+    header nav a:focus-visible {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    /* ---------- Hero ---------- */
+    #hero .inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--gap);
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      #hero .inner { grid-template-columns: 1fr; }
+    }
+
+    #hero h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+
+    #hero p {
+      color: var(--slate);
+      max-width: 46ch;
+    }
+
+    #hero a {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--teal);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 3px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    #hero a:hover {
+      background: var(--teal-deep);
+      color: var(--white);
+    }
+
+    /* Signature element: a small "build log" terminal card */
+    .build-card {
+      background: var(--ink);
+      color: #d7dbe2;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      border-radius: 8px;
+      padding: 1.25rem 1.25rem 1.4rem;
+      box-shadow: 0 12px 30px -14px rgba(20, 23, 31, 0.45);
+      border: 1px solid #262b38;
+    }
+
+    .build-card .dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .build-card .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3a4051;
+      display: inline-block;
+    }
+
+    .build-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .build-card li {
+      margin-bottom: 0.45rem;
+      opacity: 0;
+      animation: reveal 0.5s ease forwards;
+    }
+
+    .build-card li::before {
+      content: "✓ ";
+      color: var(--amber);
+    }
+
+    .build-card li:nth-child(1) { animation-delay: 0.1s; }
+    .build-card li:nth-child(2) { animation-delay: 0.5s; }
+    .build-card li:nth-child(3) { animation-delay: 0.9s; }
+    .build-card li:nth-child(4) { animation-delay: 1.3s; }
+
+    .build-card .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background: var(--amber);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes reveal {
+      to { opacity: 1; }
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ---------- Section eyebrows (code-comment motif) ---------- */
+    section[id] h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+      margin: 0 0 1.5rem;
+      position: relative;
+    }
+
+    section[id] h2::before {
+      content: "// " attr(data-tag);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    section:not(#hero) {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- Services ---------- */
+    #services .inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    #services .inner > h2 { grid-column: 1 / -1; }
+
+    @media (max-width: 720px) {
+      #services .inner { grid-template-columns: 1fr; }
+    }
+
+    #services article {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem;
+    }
+
+    #services h3 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+    }
+
+    #services p {
+      color: var(--slate);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- About ---------- */
+    #about p {
+      max-width: 62ch;
+      color: var(--slate);
+    }
+
+    /* ---------- Testimonials ---------- */
+    #testimonials blockquote {
+      margin: 0;
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--amber);
+    }
+
+    #testimonials p {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-style: italic;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+
+    #testimonials footer {
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    /* ---------- Contact ---------- */
+    #contact address {
+      font-style: normal;
+      color: var(--slate);
+    }
+
+    #contact address a {
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    /* ---------- Footer ---------- */
+    footer.site-footer {
+      background: var(--ink);
+      color: #9198a3;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Bilal Khizar</h1>
+      <p>Web Developer. We design websites for small businesses.</p>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="inner">
+        <div>
+          <h2 id="hero-heading">Websites that just work.</h2>
+          <p>
+            We design and build fast, accessible websites without the bloat.
+            No plugins, no clutter, just solid fundamentals done right.
+          </p>
+          <a href="#contact">Get in touch</a>
+        </div>
+        <div class="build-card" aria-hidden="true">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <ul>
+            <li>structure planned</li>
+            <li>styles applied</li>
+            <li>accessibility checked</li>
+            <li>shipped over https<span class="cursor"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-heading">
+      <div class="inner">
+        <h2 id="services-heading" data-tag="services">Services</h2>
+        <article>
+          <h3>Website Design</h3>
+          <p>Custom layouts built around your content and your users.</p>
+        </article>
+        <article>
+          <h3>Front-End Development</h3>
+          <p>Semantic HTML, clean CSS, and lightweight JavaScript.</p>
+        </article>
+        <article>
+          <h3>Hosting &amp; Domains</h3>
+          <p>Help getting your site live, fast, and secure with HTTPS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="inner">
+        <h2 id="about-heading" data-tag="about">About Us</h2>
+        <p>
+          Started with a simple idea: the web works best
+          when it's kept simple. We focus on strong fundamentals,
+          structure, speed, and accessibility, before anything else.
+        </p>
+      </div>
+    </section>
+
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="inner">
+        <h2 id="testimonials-heading" data-tag="testimonials">What Clients Say</h2>
+        <blockquote>
+          <p>They rebuilt our site and it finally loads instantly. Huge difference.</p>
+          <footer>&mdash; Aisam Ali, Small Business Owner</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="inner">
+        <h2 id="contact-heading" data-tag="contact">Contact</h2>
+        <address>
+          Email: <a href="mailto:bialjanjua477@mail.com">bialjanjua477@mail.com</a><br>
+          Phone: <a href="tel:+923125140499">+92 312 5140499</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Bilal Khizar. All rights reserved.</p>
+  </footer>
+</body>
+</html>
